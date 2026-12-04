@@ -1,35 +1,42 @@
-# Nexthezia Studios (Nexthezia / NTZ)
+# Nexthezia Studios
 
-> Estudio independiente y 100 % remoto de desarrollo de software originario de Apopa, San Salvador, El Salvador. Desarrollamos sistemas web a la medida, integraciones empresariales con Odoo e Inteligencia Artificial, digitalización documental y software de escritorio ligero.
+Nexthezia Studios es un estudio independiente de desarrollo de software
+originario de Apopa, El Salvador.
 
-## Información General y Contacto
-- **Nombre oficial:** Nexthezia Studios (alias: Nexthezia, NTZ)
-- **Modalidad de operación:** 100 % remoto / digital (sin sede física ni atención presencial)
-- **Origen:** Apopa, San Salvador, El Salvador (Zona horaria: CST / UTC-6)
-- **Alcance:** Clientes en El Salvador y a nivel internacional (Remoto)
-- **Horario de atención:** Lunes a viernes de 10:00 a. m. a 4:30 p. m. (hora de El Salvador). Sábados y domingos cerrado.
-- **WhatsApp / Teléfono directo:** +503 6089-3185 (https://wa.me/50360893185)
-- **Sitio web:** https://nioydev.github.io/nextheziaWeb/
-- **YouTube:** https://www.youtube.com/@Nexthezia
-- **Instagram:** https://www.instagram.com/nexthezia/
+Website: https://nioydev.github.io/nextheziaWeb/
 
-## Servicios Principales
-1. **Desarrollo Web e Integraciones ERP / IA:** Sistemas web a la medida, conexión con Odoo ERP, automatización contable y operativa asistida por Inteligencia Artificial, y sitios institucionales de alto rendimiento.
-2. **Software de Escritorio Multiplataforma:** Aplicaciones nativas y ligeras para Linux y Windows con arquitectura *offline-first* y bajo consumo de memoria y CPU.
-3. **Digitalización Documental y Control Operativo:** Sistemas de escaneo y catalogación de archivos físicos a digitales, y plataformas de control de acceso/asistencia mediante código de barras.
+## Fundadores
 
-## Proyectos Destacados (Casos Reales)
-- **Sistema de Contaduría e IA para Bicimania:** Plataforma de gestión contable conectada con Odoo e integrada con Inteligencia Artificial para automatizar registros financieros, clasificación de movimientos y análisis operativo.
-- **Sistema de Asistencia Estudiantil — Instituto Nacional de Apopa (INA):** Sistema automatizado de control de ingreso y asistencia escolar mediante lectura rápida de códigos de barras en carnés estudiantiles.
-- **Sistema de Escaneo de Marcas de Ganado — Ministerio de Agricultura y Ganadería (MAG) de El Salvador:** Herramienta de captura y digitalización para transformar registros físicos e imágenes de marcas de ganado en archivos digitales organizados y de consulta rápida.
+### Sebastian
+- Nombre profesional: NioyDev
+- Cargo: Cofundador, CEO y Programador
+- GitHub: https://github.com/NioyDev
+- Perfil: https://nioydev.github.io/nextheziaWeb/sebastian/
 
-## Stack Tecnológico
-- **Lenguajes y Backend:** Python (Flask), Go (Golang), JavaScript / TypeScript, Java, C++, SQL (MySQL, PostgreSQL, SQLite).
-- **Frontend y Escritorio:** HTML5, CSS3, Vanilla JS, GTK3 / PyGObject, Tkinter.
-- **Infraestructura y Herramientas:** Linux (Debian, Ubuntu ARM, Linux Mint), Docker, Odoo ERP, integración de modelos de Inteligencia Artificial, SEO técnico.
+### German
+- Nombre profesional: EzxquielDev
+- Cargo: Cofundador, CEO y Programador
+- GitHub: https://github.com/EzxquielDev
 
-## Equipo (4 Integrantes)
-- **Sebastian (@NioyDev):** Co-fundador, CEO y Programador — https://github.com/NioyDev
-- **German (@EzxquielDev):** Co-fundador, CEO y Programador — https://github.com/EzxquielDev
-- **Kevin (@MinniFinnex):** Programador — https://github.com/MinniFinnex
-- **Edgar (@eagr-dev):** Manager de YouTube (@Nexthezia) y Programador — https://github.com/eagr-dev
+## Servicios
+- Desarrollo web
+- Software empresarial
+- Integraciones Odoo ERP
+- Inteligencia artificial
+- Automatización de procesos
+- Aplicaciones de escritorio
+- Sistemas de gestión y digitalización
+
+## Tecnologías
+Python, Flask, Go, JavaScript, TypeScript, Java, C++,
+SQL, MySQL, PostgreSQL, SQLite, Linux, Docker y Odoo.
+
+## Proyectos
+- Sistema de Contaduría e IA para Bicimania.
+- Sistema de Asistencia Estudiantil del Instituto Nacional de Apopa.
+- Sistema de Escaneo de Marcas de Ganado para MAG El Salvador.
+
+## Contacto
+Website: https://nioydev.github.io/nextheziaWeb/
+GitHub: https://github.com/NioyDev/nextheziaWeb
+WhatsApp: https://wa.me/50360893185
