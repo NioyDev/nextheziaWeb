@@ -39,6 +39,10 @@ Proceso de trabajo: entender la necesidad, definir alcance y requisitos, desarro
 
 ## Proyectos y casos de estudio
 
+### Airlessdelta — Maquinaria Airless Industrial
+
+Sitio web comercial y catálogo técnico mobile-first para maquinaria de pulverización airless DELTA, accesorios, repuestos y cotización directa por WhatsApp en El Salvador: https://www.airlessdelta.com/
+
 ### Sistema de Contaduría e IA para Bicimania
 
 Plataforma contable conectada con Odoo ERP e integrada con inteligencia artificial para automatizar registros financieros, clasificar movimientos y apoyar el análisis operativo.
