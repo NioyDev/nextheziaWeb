@@ -213,6 +213,22 @@ html {
   scroll-margin-top: 68px;
 }
 
+.page-hero {
+  padding: 76px 0 64px;
+}
+
+.page-hero h1 {
+  max-width: 760px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.page-hero .lead {
+  margin-bottom: 0;
+}
+
 .border-top {
   border-top: 1px solid var(--border);
 }
@@ -291,6 +307,118 @@ p {
 
 .clean-list li:last-child {
   margin-bottom: 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.text-link {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.study-list {
+  display: grid;
+  gap: 24px;
+}
+
+.study-card {
+  border: 1px solid var(--border);
+  padding: 28px;
+  background: #fafafa;
+}
+
+.study-card h2 {
+  margin: 12px 0 24px;
+}
+
+.study-card .grid-3,
+.study-card .grid-2 {
+  gap: 24px;
+}
+
+.study-card .grid-3 > div,
+.study-card .grid-2 > div {
+  border-top: 2px solid var(--accent);
+  padding-top: 14px;
+}
+
+.team-grid .card {
+  min-height: 100%;
+}
+
+.team-profile h2 {
+  margin: 8px 0 0;
+}
+
+.skill-list {
+  font-size: 0.9rem;
+}
+
+.process-grid {
+  margin-top: 28px;
+}
+
+.step-number {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.contact-panel {
+  margin-top: 34px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: #fafafa;
+}
+
+.contact-panel h2 {
+  margin-bottom: 8px;
+}
+
+.contact-panel > div:first-child p {
+  margin-bottom: 0;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.social-grid a {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.social-grid a:hover {
+  border-color: var(--accent);
+}
+
+.social-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 
 /* Info Box Modalidad y Horario */
@@ -379,12 +507,34 @@ p {
   gap: 12px;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--fg);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 768px) {
   .grid-2,
   .grid-3,
   .grid-4,
-  .info-grid {
+  .info-grid,
+  .social-grid {
     grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .study-card {
+    padding: 22px;
   }
 
   .menu-toggle {

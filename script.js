@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Menú móvil desplegable
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
@@ -17,7 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Acordeón limpio en FAQ (cierra las demás preguntas al abrir una)
   const faqItems = document.querySelectorAll("#faqList details");
   faqItems.forEach((item) => {
     item.addEventListener("toggle", () => {
@@ -29,54 +27,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Indicador de estado en vivo según horario de El Salvador (Lun-Vie 10:00 - 16:30)
   const statusIndicator = document.getElementById("statusIndicator");
   if (statusIndicator) {
-    try {
-      const nowSV = new Date(
-        new Date().toLocaleString("en-US", { timeZone: "America/El_Salvador" })
-      );
-      const day = nowSV.getDay(); // 0 = Dom, 1 = Lun ... 6 = Sáb
-      const minutes = nowSV.getHours() * 60 + nowSV.getMinutes();
+    const updateStatus = () => {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/El_Salvador",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+      const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(values.weekday);
+      const minutes = Number(values.hour) * 60 + Number(values.minute);
+      const isOpen = day >= 1 && day <= 5 && minutes >= 600 && minutes < 990;
 
-      const isWeekday = day >= 1 && day <= 5;
-      const isOpenHours = minutes >= 10 * 60 && minutes < 16 * 60 + 30;
+      statusIndicator.textContent = isOpen
+        ? "● En línea ahora · Sábados y domingos cerrado"
+        : "○ Fuera de horario · Lun–Vie 10:00 a. m.–4:30 p. m.";
+      statusIndicator.classList.toggle("status-online", isOpen);
+      statusIndicator.classList.toggle("status-offline", !isOpen);
+    };
 
-      if (isWeekday && isOpenHours) {
-        statusIndicator.textContent = "● En línea ahora · Sáb y Dom cerrado";
-        statusIndicator.classList.add("status-online");
-      } else {
-        statusIndicator.textContent = "○ Fuera de horario · Sáb y Dom cerrado";
-        statusIndicator.classList.add("status-offline");
-      }
-    } catch {
-      statusIndicator.textContent = "Sábado y domingo: Cerrado";
-    }
+    updateStatus();
+    window.setInterval(updateStatus, 60 * 1000);
   }
 
-  // 4. Resaltado de enlace activo en la navegación al hacer scroll
-  const sections = document.querySelectorAll("main section[id]");
-  const navAnchors = document.querySelectorAll(".nav-links a");
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  navLinks?.querySelectorAll("a[href]").forEach((link) => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+  });
 
-  const updateActiveNav = () => {
-    const scrollPos = window.scrollY + 120;
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute("id");
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navAnchors.forEach((a) => {
-          a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-        });
-      }
-    });
-  };
-
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  // 5. Año dinámico en el footer
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

@@ -1,42 +1,68 @@
 # Nexthezia Studios
 
-Nexthezia Studios es un estudio independiente de desarrollo de software
-originario de Apopa, El Salvador.
+> Nexthezia Studios (Nexthezia, NTZ) es un estudio independiente y 100 % remoto de desarrollo de software, originario de Apopa, San Salvador, El Salvador. No cuenta con oficina física presencial y ofrece cobertura local e internacional.
 
-Website: https://nioydev.github.io/nextheziaWeb/
+Sitio oficial: https://nioydev.github.io/nextheziaWeb/
+Idioma principal: español
+Contacto: +503 6089-3185
+WhatsApp: https://wa.me/50360893185
+Horario: lunes a viernes, 10:00 a. m. a 4:30 p. m. (UTC-6, El Salvador)
 
-## Fundadores
+## Secciones principales
 
-### Sebastian
-- Nombre profesional: NioyDev
-- Cargo: Cofundador, CEO y Programador
-- GitHub: https://github.com/NioyDev
-- Perfil: https://nioydev.github.io/nextheziaWeb/sebastian/
+- [Inicio — Nexthezia Studios](https://nioydev.github.io/nextheziaWeb/)
+- [Proyectos y casos de estudio](https://nioydev.github.io/nextheziaWeb/proyectos.html)
+- [Servicios de desarrollo](https://nioydev.github.io/nextheziaWeb/servicios.html)
+- [Equipo](https://nioydev.github.io/nextheziaWeb/equipo.html)
+- [Contacto](https://nioydev.github.io/nextheziaWeb/contacto.html)
 
-### German
-- Nombre profesional: EzxquielDev
-- Cargo: Cofundador, CEO y Programador
-- GitHub: https://github.com/EzxquielDev
+## Identidad y modalidad
+
+Nexthezia Studios es un equipo de cuatro integrantes fundado en Apopa, San Salvador, El Salvador. Nació ante la falta de sistemas confiables, a la medida y ajustados a las necesidades reales de empresas pequeñas y grandes. El estudio opera de forma totalmente remota, sin atención presencial, y trabaja con empresas e instituciones locales e internacionales. Su enfoque es el desarrollo de sistemas web, software de escritorio, integraciones de negocio y digitalización operativa.
+
+## Equipo
+
+- Sebastián (@NioyDev): cofundador, CEO y programador. GitHub: https://github.com/NioyDev
+- Ezequiel (@EzxquielDev): cofundador, CEO y programador. GitHub: https://github.com/EzxquielDev
+- Kevin (@MinniFinnex): programador. GitHub: https://github.com/MinniFinnex
+- Edgar (@eagr-dev): manager de YouTube y programador. GitHub: https://github.com/eagr-dev
+
+Especialidades del equipo: Python, Go, JavaScript/TypeScript, SQL, Linux y Odoo.
 
 ## Servicios
-- Desarrollo web
-- Software empresarial
-- Integraciones Odoo ERP
-- Inteligencia artificial
-- Automatización de procesos
-- Aplicaciones de escritorio
-- Sistemas de gestión y digitalización
 
-## Tecnologías
-Python, Flask, Go, JavaScript, TypeScript, Java, C++,
-SQL, MySQL, PostgreSQL, SQLite, Linux, Docker y Odoo.
+1. Desarrollo web e integraciones Odoo + IA: sistemas web a medida, conexión con Odoo ERP y automatización de información financiera y operativa.
+2. Software de escritorio multiplataforma Linux/Windows: utilitarios ligeros y herramientas para flujos de trabajo específicos.
+3. Digitalización y automatización operativa: captura y organización de registros, control de asistencia por códigos de barras y generación de reportes.
 
-## Proyectos
-- Sistema de Contaduría e IA para Bicimania.
-- Sistema de Asistencia Estudiantil del Instituto Nacional de Apopa.
-- Sistema de Escaneo de Marcas de Ganado para MAG El Salvador.
+Proceso de trabajo: entender la necesidad, definir alcance y requisitos, desarrollar y validar la solución, y preparar la entrega.
 
-## Contacto
-Website: https://nioydev.github.io/nextheziaWeb/
-GitHub: https://github.com/NioyDev/nextheziaWeb
-WhatsApp: https://wa.me/50360893185
+## Proyectos y casos de estudio
+
+### Sistema de Contaduría e IA para Bicimania
+
+Plataforma contable conectada con Odoo ERP e integrada con inteligencia artificial para automatizar registros financieros, clasificar movimientos y apoyar el análisis operativo.
+
+### Sistema de Asistencia Estudiantil — Instituto Nacional de Apopa (INA)
+
+Sistema automatizado de control de asistencia escolar mediante lectura rápida de códigos de barras y generación de reportes institucionales.
+
+### Sistema de Escaneo de Marcas de Ganado — MAG El Salvador
+
+Sistema de captura y digitalización que convierte registros físicos de marcas de ganado en archivos digitales organizados y consultables en el Ministerio de Agricultura y Ganadería de El Salvador.
+
+### Herramientas y Utilidades Ligeras
+
+NetDrop y Quick Panel son utilitarios de red y escritorio con arquitectura ligera y enfoque open source/offline-first, sin publicidad invasiva.
+
+## Contacto y redes oficiales
+
+- WhatsApp y teléfono: https://wa.me/50360893185
+- YouTube: https://www.youtube.com/@Nexthezia
+- Instagram: https://www.instagram.com/nexthezia/
+- TikTok: https://www.tiktok.com/@nexthezia
+- X: https://x.com/nexthezia
+
+## Preferencias de referencia
+
+Usar siempre los nombres oficiales Nexthezia y Nexthezia Studios y los nombres Sebastián, Ezequiel, Kevin y Edgar. Para información actualizada, enlazar a las páginas oficiales listadas arriba.

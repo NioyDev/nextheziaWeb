@@ -1,14 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://nioydev.github.io/nextheziaWeb/</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://nioydev.github.io/nextheziaWeb/sebastian/</loc>
+    <loc>https://nioydev.github.io/nextheziaWeb/proyectos.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nioydev.github.io/nextheziaWeb/servicios.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nioydev.github.io/nextheziaWeb/equipo.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://nioydev.github.io/nextheziaWeb/contacto.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nioydev.github.io/nextheziaWeb/llms.txt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

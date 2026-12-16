@@ -7,149 +7,53 @@
       "name": "Nexthezia Studios",
       "alternateName": ["Nexthezia", "NTZ"],
       "url": "https://nioydev.github.io/nextheziaWeb/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://yt3.googleusercontent.com/nEbqd2ns2XkbjVH0W1EGRjjj6dJp07uVbrgl64uLincNEznE7i6MO2-OApRAztvB7qCF21I34A=s512-c-k-c0x00ffffff-no-rj"
-      },
-      "image": "https://yt3.googleusercontent.com/nEbqd2ns2XkbjVH0W1EGRjjj6dJp07uVbrgl64uLincNEznE7i6MO2-OApRAztvB7qCF21I34A=s512-c-k-c0x00ffffff-no-rj",
-      "telephone": "+503-6089-3185",
-      "numberOfEmployees": {
-        "@type": "QuantitativeValue",
-        "value": 4
-      },
-      "slogan": "Software práctico, minimalista y de alto rendimiento sin anuncios invasivos.",
-      "description": "Nexthezia Studios (también conocido como Nexthezia) es un estudio independiente de desarrollo de software originario de Apopa, El Salvador, que opera de forma 100 % remota sin sede presencial. Conformado por 4 integrantes (Sebastian, German, Kevin y Edgar), desarrolla sistemas web a la medida, integraciones contables con Odoo e inteligencia artificial, plataformas de digitalización documental, sistemas de control de asistencia por código de barras y aplicaciones de escritorio ligeras.",
+      "description": "Somos un equipo de cuatro integrantes y un estudio independiente y 100 % remoto de desarrollo de software originario de Apopa, San Salvador, El Salvador. Nacimos ante la necesidad de crear sistemas confiables y a la medida para pequeñas y grandes empresas.",
+      "telephone": "+503 6089-3185",
       "foundingLocation": {
         "@type": "Place",
         "name": "Apopa, San Salvador, El Salvador"
       },
       "areaServed": [
-        {
-          "@type": "Country",
-          "name": "El Salvador"
-        },
+        {"@type": "Country", "name": "El Salvador"},
         "Worldwide"
+      ],
+      "numberOfEmployees": {"@type": "QuantitativeValue", "value": 4},
+      "founder": [
+        {"@id": "https://github.com/NioyDev"},
+        {"@id": "https://github.com/EzxquielDev"}
+      ],
+      "member": [
+        {"@id": "https://github.com/NioyDev"},
+        {"@id": "https://github.com/EzxquielDev"},
+        {"@id": "https://github.com/MinniFinnex"},
+        {"@id": "https://github.com/eagr-dev"}
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Servicios de Desarrollo de Software de Nexthezia Studios",
+        "name": "Servicios de Nexthezia Studios",
         "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Desarrollo Web e Integraciones con Odoo e Inteligencia Artificial",
-              "description": "Creación de sistemas web a la medida, sitios institucionales, integración con ERP Odoo y automatización contable y operativa mediante IA."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Software de Escritorio Multiplataforma",
-              "description": "Desarrollo de aplicaciones nativas y ligeras para Linux y Windows con arquitectura offline-first y mínimo consumo de recursos."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Digitalización Documental y Control Operativo",
-              "description": "Sistemas de escaneo y catalogación de documentos físicos a digitales, y plataformas de control de asistencia mediante lectura de códigos de barras."
-            }
-          }
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Desarrollo Web e Integraciones Odoo + IA"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Software de Escritorio Multiplataforma Linux/Windows"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Digitalización y Automatización Operativa"}}
         ]
       },
-      "founder": [
-        {
-          "@type": "Person",
-          "@id": "https://github.com/NioyDev",
-          "name": "Sebastian",
-          "alternateName": "NioyDev",
-          "jobTitle": "Co-fundador, CEO y Programador",
-          "url": "https://github.com/NioyDev",
-          "sameAs": ["https://github.com/NioyDev"]
-        },
-        {
-          "@type": "Person",
-          "@id": "https://github.com/EzxquielDev",
-          "name": "German",
-          "alternateName": "EzxquielDev",
-          "jobTitle": "Co-fundador, CEO y Programador",
-          "url": "https://github.com/EzxquielDev",
-          "sameAs": ["https://github.com/EzxquielDev"]
-        }
-      ],
-      "member": [
-        {
-          "@type": "Person",
-          "@id": "https://github.com/NioyDev",
-          "name": "Sebastian",
-          "alternateName": "NioyDev",
-          "jobTitle": "CEO y Programador",
-          "url": "https://github.com/NioyDev"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://github.com/EzxquielDev",
-          "name": "German",
-          "alternateName": "EzxquielDev",
-          "jobTitle": "CEO y Programador",
-          "url": "https://github.com/EzxquielDev"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://github.com/MinniFinnex",
-          "name": "Kevin",
-          "alternateName": "MinniFinnex",
-          "jobTitle": "Programador",
-          "url": "https://github.com/MinniFinnex"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://github.com/eagr-dev",
-          "name": "Edgar",
-          "alternateName": "eagr-dev",
-          "jobTitle": "Manager de YouTube y Programador",
-          "url": "https://github.com/eagr-dev"
-        }
-      ],
-      "knowsAbout": [
-        "Desarrollo de software",
-        "Desarrollo web",
-        "Sistemas de contaduría e integración con Odoo ERP",
-        "Inteligencia Artificial aplicada a gestión empresarial",
-        "Digitalización documental y escaneo de imágenes",
-        "Sistemas de control de asistencia con código de barras",
-        "Aplicaciones de escritorio para Linux y Windows",
-        "Arquitectura offline-first",
-        "Python",
-        "Go",
-        "JavaScript",
-        "TypeScript",
-        "SQL",
-        "Linux"
-      ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+503-6089-3185",
-        "contactType": "customer service",
-        "areaServed": ["SV", "Worldwide"],
-        "availableLanguage": ["Spanish", "English"],
-        "hoursAvailable": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "10:00",
-            "closes": "16:30"
-          }
-        ]
+        "telephone": "+503 6089-3185",
+        "contactType": "Atención y cotizaciones",
+        "availableLanguage": "Spanish",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "16:30"
+        }
       },
       "sameAs": [
-        "https://www.instagram.com/nexthezia/",
         "https://www.youtube.com/@Nexthezia",
-        "https://www.tiktok.com/@nezthezia.studios",
-        "https://x.com/nezthezia",
+        "https://www.instagram.com/nexthezia/",
+        "https://www.tiktok.com/@nexthezia",
+        "https://x.com/nexthezia",
         "https://github.com/NioyDev",
         "https://github.com/EzxquielDev",
         "https://github.com/MinniFinnex",
@@ -157,101 +61,13 @@
       ]
     },
     {
-      "@type": "ItemList",
-      "name": "Proyectos desarrollados por Nexthezia Studios",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "SoftwareApplication",
-            "name": "Sistema de Contaduría e IA para Bicimania",
-            "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Web",
-            "creator": { "@id": "https://nioydev.github.io/nextheziaWeb/#organization" },
-            "description": "Plataforma de gestión contable conectada con Odoo e integrada con Inteligencia Artificial para automatizar registros financieros, clasificación de movimientos y análisis operativo en Bicimania."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "SoftwareApplication",
-            "name": "Sistema de Asistencia Estudiantil — Instituto Nacional de Apopa",
-            "applicationCategory": "EducationalApplication",
-            "operatingSystem": "Web / Escritorio",
-            "creator": { "@id": "https://nioydev.github.io/nextheziaWeb/#organization" },
-            "description": "Sistema automatizado de control de asistencia escolar mediante lectura rápida de códigos de barras desarrollado para el Instituto Nacional de Apopa."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "SoftwareApplication",
-            "name": "Sistema de Escaneo de Marcas de Ganado — MAG El Salvador",
-            "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "Escritorio / Web",
-            "creator": { "@id": "https://nioydev.github.io/nextheziaWeb/#organization" },
-            "description": "Sistema de captura y digitalización para convertir imágenes físicas de marcas de ganado en registros digitales organizados en el Ministerio de Agricultura y Ganadería de El Salvador."
-          }
-        }
-      ]
-    },
-    {
       "@type": "WebSite",
       "@id": "https://nioydev.github.io/nextheziaWeb/#website",
       "url": "https://nioydev.github.io/nextheziaWeb/",
       "name": "Nexthezia Studios",
-      "publisher": {
-        "@id": "https://nioydev.github.io/nextheziaWeb/#organization"
-      },
+      "alternateName": "Nexthezia",
+      "publisher": {"@id": "https://nioydev.github.io/nextheziaWeb/#organization"},
       "inLanguage": "es"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Qué es Nexthezia Studios y qué servicios ofrece?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nexthezia Studios (Nexthezia) es un estudio independiente y 100 % remoto de desarrollo de software originario de Apopa, El Salvador. Ofrece desarrollo de sistemas web a la medida, integraciones contables con Odoo e inteligencia artificial, software de escritorio ligero (Linux y Windows), sistemas de digitalización documental y control de asistencia por código de barras."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué proyectos ha desarrollado Nexthezia Studios?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Entre sus proyectos principales destacan: 1) Un sistema de contaduría conectado con Odoo e integrado con inteligencia artificial para Bicimania; 2) Un sistema de control de asistencia estudiantil mediante código de barras para el Instituto Nacional de Apopa; y 3) Un sistema de escaneo para digitalizar registros físicos de marcas de ganado en el Ministerio de Agricultura y Ganadería (MAG) de El Salvador."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Quiénes integran el equipo de Nexthezia Studios?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "El equipo está conformado por 4 integrantes: Sebastian (CEO y programador, @NioyDev), German (CEO y programador, @EzxquielDev), Kevin (programador, @MinniFinnex) y Edgar (manager de YouTube y programador, @eagr-dev)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Nexthezia cuenta con oficinas presenciales o atiende clientes internacionales?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nexthezia Studios no cuenta con sede física presencial; opera de forma 100 % remota desde El Salvador, atendiendo tanto a empresas e instituciones locales en El Salvador como a clientes internacionales."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuál es el horario y contacto directo de Nexthezia Studios?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "El horario de atención es de lunes a viernes de 10:00 a. m. a 4:30 p. m. (hora de El Salvador, UTC-6). Puedes solicitar una cotización directamente por WhatsApp o llamada al +503 6089-3185, o contactar por Instagram en @nexthezia."
-          }
-        }
-      ]
     }
   ]
 }
