@@ -70,6 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  const header = document.querySelector(".header");
+  if (header) {
+    const syncHeader = () => header.classList.toggle("scrolled", window.scrollY > 8);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

@@ -1,9 +1,13 @@
 :root {
   --bg: #ffffff;
+  --surface: #f7f7f5;
   --fg: #111111;
-  --muted: #555555;
-  --border: #e5e5e5;
+  --muted: #525252;
+  --border: #e4e4e0;
+  --border-strong: #c8c8c2;
   --accent: #e1251b;
+  --radius: 6px;
+  --radius-sm: 4px;
 }
 
 * {
@@ -18,7 +22,9 @@ html {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
   color: var(--fg);
   background-color: var(--bg);
-  line-height: 1.6;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -74,9 +80,15 @@ main {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
   z-index: 10;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.header.scrolled {
+  box-shadow: 0 4px 20px rgba(17, 17, 17, 0.05);
+  border-bottom-color: var(--border-strong);
 }
 
 .nav {
@@ -105,6 +117,7 @@ main {
   color: var(--bg);
   padding: 2px 6px;
   margin-left: 2px;
+  border-radius: 2px;
 }
 
 .nav-links {
@@ -117,9 +130,11 @@ main {
 .nav-links a {
   text-decoration: none;
   color: var(--fg);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
-  transition: color 0.15s ease;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .nav-links a:hover,
@@ -127,9 +142,14 @@ main {
   color: var(--accent);
 }
 
+.nav-links a.active:not(.btn-nav) {
+  border-bottom-color: var(--accent);
+}
+
 .btn-nav {
   border: 1.5px solid var(--fg);
-  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  padding: 7px 14px !important;
   font-weight: 600 !important;
 }
 
@@ -174,11 +194,12 @@ main {
 
 /* Hero */
 .hero {
-  padding: 96px 0 84px;
+  padding: 96px 0 88px;
+  background: radial-gradient(circle at 85% 15%, rgba(225, 37, 27, 0.04), transparent 45%);
 }
 
 .eyebrow {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -186,7 +207,7 @@ main {
 }
 
 .logo-hero {
-  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-size: clamp(2.8rem, 7vw, 4.6rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -199,6 +220,7 @@ main {
   color: var(--bg);
   padding: 4px 14px 8px;
   margin-left: 4px;
+  border-radius: 3px;
 }
 
 .red-bar {
@@ -206,14 +228,15 @@ main {
   max-width: 420px;
   height: 5px;
   background-color: var(--accent);
-  margin: 18px 0 28px;
+  margin: 20px 0 28px;
 }
 
 .lead {
-  font-size: 1.2rem;
-  color: #222;
-  max-width: 680px;
-  margin-bottom: 32px;
+  font-size: clamp(1.08rem, 2vw, 1.24rem);
+  color: #262626;
+  max-width: 64ch;
+  margin-bottom: 34px;
+  line-height: 1.65;
 }
 
 .actions {
@@ -228,10 +251,15 @@ main {
   justify-content: center;
   min-height: 44px;
   padding: 10px 22px;
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary {
@@ -294,7 +322,12 @@ h3 {
 
 p {
   margin-bottom: 16px;
-  color: #333;
+  color: #2e2e2e;
+  max-width: 65ch;
+}
+
+.section:nth-of-type(even) {
+  background-color: var(--surface);
 }
 
 .grid-2 {
@@ -342,14 +375,18 @@ p {
 .principles-card,
 .card {
   border: 1px solid var(--border);
-  padding: 24px;
-  background: #fafafa;
-  transition: border-color 0.15s ease;
+  border-radius: var(--radius);
+  padding: 26px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.03);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .card:hover,
 .study-card:hover {
-  border-color: #bdbdbd;
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
 }
 
 .project-tag {
@@ -423,8 +460,11 @@ p {
 
 .study-card {
   border: 1px solid var(--border);
-  padding: 28px;
-  background: #fafafa;
+  border-radius: var(--radius);
+  padding: 30px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.03);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .study-card h2 {
@@ -469,9 +509,11 @@ p {
 
 .contact-panel {
   margin-top: 34px;
-  padding: 28px;
+  padding: 30px;
   border: 1px solid var(--border);
-  background: #fafafa;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.03);
 }
 
 .contact-panel h2 {
@@ -490,15 +532,20 @@ p {
 }
 
 .social-grid a {
-  padding: 14px 16px;
+  padding: 16px 18px;
   border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--fg);
   font-weight: 700;
   text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
 .social-grid a:hover {
-  border-color: var(--accent);
+  border-color: var(--fg);
+  background: var(--bg);
+  transform: translateY(-1px);
 }
 
 .social-grid span {
@@ -518,8 +565,9 @@ p {
 
 .info-item {
   border: 1px solid var(--border);
-  padding: 20px;
-  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 22px;
+  background: var(--bg);
 }
 
 .info-label {
@@ -564,6 +612,35 @@ p {
   font-weight: 600;
   font-size: 1.05rem;
   cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 36px;
+  transition: color 0.15s ease;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+  color: var(--accent);
+}
+
+.faq-list summary:hover {
+  color: var(--accent);
 }
 
 .faq-list details p {
@@ -656,5 +733,12 @@ p {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .card:hover,
+  .study-card:hover,
+  .social-grid a:hover,
+  .btn:active {
+    transform: none !important;
   }
 }
