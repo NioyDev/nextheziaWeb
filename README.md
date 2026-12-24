@@ -23,6 +23,7 @@ Sitio institucional de **Nexthezia Studios** (Nexthezia, NTZ), un equipo de cuat
 
 ## Casos de estudio
 
+- [Airlessdelta](https://www.airlessdelta.com/): sitio web comercial y catálogo técnico mobile-first para maquinaria airless DELTA, accesorios y repuestos en El Salvador.
 - Sistema de Contaduría e IA para Bicimania: plataforma contable conectada con Odoo ERP.
 - Sistema de Asistencia Estudiantil para el Instituto Nacional de Apopa (INA): lectura de códigos de barras y reportes institucionales.
 - Sistema de Escaneo de Marcas de Ganado para MAG El Salvador: digitalización de registros físicos.
