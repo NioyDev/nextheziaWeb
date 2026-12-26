@@ -48,7 +48,7 @@ Proceso de trabajo: diagnóstico y requisitos, arquitectura y alcance cerrado, d
 Todos los precios están en dólares estadounidenses (USD) como referencia transparente; dominio, hosting, pasarelas de pago y comisiones o impuestos externos los paga directamente el cliente.
 
 Planes localizados — El Salvador:
-- Básico — Landing: $199 pago único (50 % inicio / 50 % entrega). Incluye búsqueda y configuración de dominio y hosting.
+- Básico — Landing: $199 pago único (50 % inicio / 50 % entrega). Dominio y hosting pagados directamente por el cliente.
 - Empresa — Web de 15 apartados: $499 pago único (50 % inicio / 50 % entrega). Incluye configuración de dominio/hosting y 3 meses de soporte contra errores.
 - Personalizado Plus — Web + sistema: desde $999 según alcance (30 % / 40 % / 30 %).
 
