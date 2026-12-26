@@ -1,6 +1,66 @@
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pageRoot = document.documentElement;
+  const socialIconNames = new Map([
+    ["youtube.com", "youtube"],
+    ["instagram.com", "instagram"],
+    ["tiktok.com", "tiktok"],
+    ["x.com", "x"],
+    ["github.com", "github"]
+  ]);
+  const svgNamespace = "http://www.w3.org/2000/svg";
+
+  document.querySelectorAll(".footer-links a, .social-grid a").forEach((link) => {
+    const hostname = new URL(link.href).hostname.replace(/^www\./, "");
+    const iconName = socialIconNames.get(hostname);
+    if (!iconName || link.querySelector(".social-icon")) return;
+
+    const icon = document.createElementNS(svgNamespace, "svg");
+    const use = document.createElementNS(svgNamespace, "use");
+    icon.classList.add("social-icon");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    use.setAttribute("href", `assets/images/social-icons.svg#${iconName}`);
+    icon.append(use);
+    link.prepend(icon);
+  });
+
+  const pageTransitionStorageKey = "nexthezia-page-transition-to";
+  const anime = window.anime;
+  const canAnimateMotion = () => !prefersReducedMotion.matches && typeof anime?.animate === "function";
+  const clearPageTransitionStyles = () => {
+    document.body.style.removeProperty("opacity");
+    document.body.style.removeProperty("transform");
+    document.body.style.removeProperty("translate");
+  };
+  const animatePageEntry = () => {
+    if (!canAnimateMotion() || !document.body) return;
+
+    document.body.style.opacity = "0";
+    document.body.style.transform = "translateY(8px)";
+    anime.animate(document.body, {
+      opacity: 1,
+      translateY: 0,
+      duration: 220,
+      ease: "out(3)",
+      onComplete: clearPageTransitionStyles
+    });
+  };
+
+  let transitionDestination;
+  try {
+    transitionDestination = sessionStorage.getItem(pageTransitionStorageKey);
+    sessionStorage.removeItem(pageTransitionStorageKey);
+  } catch (error) {
+    console.error("Page transition state could not be read.", error);
+  }
+
+  if (transitionDestination === window.location.href) animatePageEntry();
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) animatePageEntry();
+  });
 
   if (window.Lenis && !prefersReducedMotion.matches) {
     window.lenis = new Lenis({
@@ -13,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("pagehide", () => {
     window.lenis?.destroy();
+    clearPageTransitionStyles();
   }, { once: true });
 
   const menuToggle = document.getElementById("menuToggle");
@@ -136,14 +197,230 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const faqItems = document.querySelectorAll("#faqList details");
+  const faqControls = new Map();
+
+  if (faqItems.length && !prefersReducedMotion.matches && typeof anime?.animate !== "function") {
+    console.error("Anime.js did not load; FAQ answers will open and close without animation.");
+  }
+
   faqItems.forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (item.open) {
+    const summary = item.querySelector("summary");
+    const answer = item.querySelector("p");
+
+    if (!summary || !answer) {
+      throw new Error("An FAQ item is missing its question or answer.");
+    }
+
+    let targetOpen = item.open;
+    let answerAnimation;
+
+    const clearAnswerAnimation = () => {
+      answer.style.removeProperty("height");
+      answer.style.removeProperty("opacity");
+      answer.style.removeProperty("overflow");
+    };
+
+    const setOpen = (shouldOpen) => {
+      if (targetOpen === shouldOpen) return;
+
+      targetOpen = shouldOpen;
+      answerAnimation?.cancel();
+
+      if (!canAnimateMotion()) {
+        item.open = shouldOpen;
+        clearAnswerAnimation();
+        return;
+      }
+
+      if (shouldOpen) {
+        const wasOpen = item.open;
+        item.open = true;
+        if (!wasOpen) {
+          answer.style.height = "0px";
+          answer.style.opacity = "0";
+        }
+        answer.style.overflow = "hidden";
+
+        answerAnimation = anime.animate(answer, {
+          height: answer.scrollHeight,
+          opacity: 1,
+          duration: 220,
+          ease: "out(3)",
+          onComplete: () => {
+            if (targetOpen) clearAnswerAnimation();
+          }
+        });
+        return;
+      }
+
+      if (!item.open) return;
+
+      answer.style.height = `${answer.getBoundingClientRect().height}px`;
+      answer.style.overflow = "hidden";
+      answerAnimation = anime.animate(answer, {
+        height: 0,
+        opacity: 0,
+        duration: 140,
+        ease: "in(2)",
+        onComplete: () => {
+          if (targetOpen) return;
+          item.open = false;
+          clearAnswerAnimation();
+        }
+      });
+    };
+
+    faqControls.set(item, setOpen);
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const shouldOpen = !targetOpen;
+      if (shouldOpen) {
         faqItems.forEach((other) => {
-          if (other !== item) other.removeAttribute("open");
+          if (other !== item) faqControls.get(other)?.(false);
         });
       }
+      setOpen(shouldOpen);
     });
+  });
+
+  const usdFormatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2
+  });
+  const usdWholeFormatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  });
+  const hasPricingPlans = document.querySelector("[data-pricing-plan]");
+  const canAnimatePrices = canAnimateMotion();
+
+  if (hasPricingPlans && !prefersReducedMotion.matches && !canAnimatePrices) {
+    console.error("Anime.js did not load; plan prices will update without animation.");
+  }
+
+  const formatUsd = (amount) => {
+    const roundedAmount = Math.round(amount * 100) / 100;
+    return Number.isInteger(roundedAmount)
+      ? usdWholeFormatter.format(roundedAmount)
+      : usdFormatter.format(roundedAmount);
+  };
+
+  document.querySelectorAll("[data-pricing-plan]").forEach((plan) => {
+    const slider = plan.querySelector("[data-pages-slider]");
+    const pageOutput = plan.querySelector("[data-pages-output]");
+    const priceOutput = plan.querySelector("[data-current-price]");
+    const whatsappLink = plan.querySelector("[data-whatsapp-cta]");
+
+    if (!slider || !pageOutput || !priceOutput || !whatsappLink) {
+      throw new Error("A pricing plan is missing its page selector or price output.");
+    }
+
+    const basePrice = Number(plan.dataset.basePrice);
+    const percentPerBlock = Number(plan.dataset.percentPerBlock);
+    const pagesPerBlock = Number(plan.dataset.pagesPerBlock);
+    const includedPages = Number(plan.dataset.includedPages);
+    const minimumAdditionalPages = Number(slider.min);
+    const maximumAdditionalPages = Number(slider.max);
+    const planName = plan.dataset.planName;
+
+    if (
+      !Number.isFinite(basePrice) ||
+      !Number.isFinite(percentPerBlock) ||
+      !Number.isFinite(pagesPerBlock) ||
+      !Number.isFinite(includedPages) ||
+      includedPages < 1 ||
+      pagesPerBlock <= 0 ||
+      !Number.isFinite(minimumAdditionalPages) ||
+      !Number.isFinite(maximumAdditionalPages) ||
+      minimumAdditionalPages !== 0 ||
+      maximumAdditionalPages < minimumAdditionalPages ||
+      !planName
+    ) {
+      throw new Error("A pricing plan has invalid price, page range, or name data.");
+    }
+
+    let displayedPrice = basePrice;
+    let priceAnimation;
+    let pageOutputAnimation;
+    let pageChangeSequence = 0;
+
+    const animatePageOutput = (label) => {
+      pageOutputAnimation?.cancel();
+      const currentSequence = ++pageChangeSequence;
+
+      if (!canAnimatePrices || prefersReducedMotion.matches) {
+        pageOutput.textContent = label;
+        return;
+      }
+
+      pageOutputAnimation = anime.animate(pageOutput, {
+        opacity: 0,
+        translateY: -4,
+        duration: 80,
+        ease: "in(2)",
+        onComplete: () => {
+          if (currentSequence !== pageChangeSequence) return;
+          pageOutput.textContent = label;
+          pageOutputAnimation = anime.animate(pageOutput, {
+            opacity: 1,
+            translateY: 0,
+            duration: 110,
+            ease: "out(3)"
+          });
+        }
+      });
+    };
+
+    const updatePlanPrice = (animateChange = false) => {
+      const additionalPages = Number(slider.value);
+      const totalPages = includedPages + additionalPages;
+      const multiplier = 1 + (percentPerBlock / 100) * (additionalPages / pagesPerBlock);
+      const totalPrice = Math.round(basePrice * multiplier * 100) / 100;
+      const formattedPrice = formatUsd(totalPrice);
+      const pageLabel = totalPages === 1 ? "página" : "páginas";
+      const additionalPageLabel = additionalPages === 1 ? "página adicional" : "páginas adicionales";
+      const whatsappMessage = `Hola Nexthezia Studios, quiero el ${planName} con ${totalPages} ${pageLabel} en total (${additionalPages} ${additionalPageLabel}). Precio estimado en la web: ${formattedPrice}.`;
+      const whatsappUrl = new URL(whatsappLink.href);
+
+      pageOutput.setAttribute("aria-label", `${additionalPages} ${additionalPageLabel}`);
+      if (animateChange) {
+        animatePageOutput(String(additionalPages));
+      } else {
+        pageOutput.textContent = String(additionalPages);
+      }
+      slider.setAttribute("aria-valuetext", `${additionalPages} ${additionalPageLabel}; ${totalPages} ${pageLabel} en total; ${formattedPrice} pago único`);
+      whatsappLink.setAttribute("aria-label", `Elegir ${planName}, ${totalPages} ${pageLabel} en total, ${additionalPages} ${additionalPageLabel}, ${formattedPrice} por WhatsApp`);
+      whatsappUrl.searchParams.set("text", whatsappMessage);
+      whatsappLink.href = whatsappUrl.toString();
+
+      if (!animateChange || !canAnimatePrices || prefersReducedMotion.matches) {
+        priceAnimation?.cancel();
+        displayedPrice = totalPrice;
+        priceOutput.textContent = formattedPrice;
+        return;
+      }
+
+      priceAnimation?.cancel();
+      const priceTween = { value: displayedPrice };
+      priceAnimation = anime.animate(priceTween, {
+        value: totalPrice,
+        duration: 220,
+        ease: "out(3)",
+        onUpdate: () => {
+          displayedPrice = priceTween.value;
+          priceOutput.textContent = formatUsd(displayedPrice);
+        },
+        onComplete: () => {
+          displayedPrice = totalPrice;
+          priceOutput.textContent = formattedPrice;
+        }
+      });
+    };
+
+    slider.addEventListener("input", () => updatePlanPrice(true));
+    updatePlanPrice();
   });
 
   const statusIndicator = document.getElementById("statusIndicator");
@@ -192,41 +469,58 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  document.querySelectorAll('a[href]').forEach((link) => {
-    const href = link.getAttribute("href");
-    if (!href || link.target || link.hasAttribute("download")) return;
+  let pageNavigationStarted = false;
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
 
-    let url;
-    try {
-      url = new URL(href, window.location.href);
-    } catch {
-      return;
-    }
-
+    const link = event.target.closest("a[href]");
     if (
-      url.origin !== window.location.origin ||
-      url.pathname === window.location.pathname && url.hash
+      !link ||
+      link.target ||
+      link.hasAttribute("download") ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      pageNavigationStarted ||
+      !canAnimateMotion()
     ) {
       return;
     }
 
-    link.addEventListener("click", (event) => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
+    const url = new URL(link.href);
+    if (
+      url.origin !== window.location.origin ||
+      !/\.html?$/i.test(url.pathname) ||
+      url.pathname === window.location.pathname
+    ) {
+      return;
+    }
 
-      event.preventDefault();
-      pageRoot.classList.add("page-leaving");
+    try {
+      sessionStorage.setItem(pageTransitionStorageKey, url.href);
+    } catch (error) {
+      console.error("Page transition state could not be saved; native navigation will continue.", error);
+      return;
+    }
 
-      const delay = prefersReducedMotion.matches ? 0 : 180;
-      window.setTimeout(() => window.location.assign(url.href), delay);
-    });
+    try {
+      anime.animate(document.body, {
+        opacity: 0,
+        translateY: -8,
+        duration: 160,
+        ease: "in(2)",
+        onComplete: () => window.location.assign(url.href)
+      });
+    } catch (error) {
+      sessionStorage.removeItem(pageTransitionStorageKey);
+      console.error("Page exit animation failed; native navigation will continue.", error);
+      return;
+    }
+
+    event.preventDefault();
+    pageNavigationStarted = true;
   });
 });

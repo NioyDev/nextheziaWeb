@@ -20,6 +20,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--bg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
   color: var(--fg);
   background-color: var(--bg);
@@ -28,18 +30,28 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
 body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.32s ease, transform 0.32s ease;
-}
-
-html.page-leaving body {
-  opacity: 0;
-  transform: translateY(8px);
 }
 
 main {
@@ -68,7 +80,7 @@ main {
 }
 
 .container {
-  max-width: 980px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -507,7 +519,7 @@ p {
   margin: 4px 0 18px;
 }
 
-.plan-price span {
+.plan-price .plan-period {
   display: block;
   color: var(--muted);
   font-size: 0.78rem;
@@ -520,11 +532,65 @@ p {
   margin: 8px 0 18px;
 }
 
+.plan-page-selector {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.plan-page-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.plan-page-label output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.plan-page-slider {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 4px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.plan-page-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.plan-page-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-page-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
 .plan-note {
   color: var(--muted);
   font-size: 0.86rem;
   margin-top: auto;
   margin-bottom: 0;
+}
+
+.plan-card .plan-cta {
+  width: 100%;
+  margin-top: 20px;
 }
 
 .plan-disclaimer {
@@ -584,6 +650,11 @@ p {
 }
 
 .social-grid a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 64px;
   padding: 16px 18px;
   border: 0;
   border-top: 1px solid var(--border);
@@ -595,15 +666,31 @@ p {
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
+.social-grid .social-icon {
+  width: 22px;
+  height: 22px;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
 .social-grid a:hover {
   border-top-color: var(--fg);
 }
 
 .social-grid span {
   display: block;
+  grid-column: 2;
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 400;
+}
+
+.social-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: currentColor;
 }
 
 /* Info Box Modalidad y Horario */
@@ -730,20 +817,19 @@ p {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
   color: var(--fg);
-  text-decoration-color: var(--accent);
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 768px) {
-  html,
-  body {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar,
   .nav-links::-webkit-scrollbar {
     display: none;
     width: 0;
@@ -937,10 +1023,6 @@ p {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-
-  body {
-    transition: none !important;
   }
 
   .social-grid a:hover,
