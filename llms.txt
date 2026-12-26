@@ -1,12 +1,12 @@
 # Nexthezia Studios
 
-> Nexthezia Studios (Nexthezia, NTZ) es un estudio independiente y 100 % remoto de desarrollo de software, originario de Apopa, San Salvador, El Salvador. No cuenta con oficina física presencial y ofrece cobertura local e internacional.
+> Nexthezia Studios (Nexthezia, NTZ) es un estudio independiente y 100 % remoto de desarrollo de software, ingeniería web y sistemas a medida, originario de Apopa, San Salvador, El Salvador. Opera sin oficina física presencial con cobertura en El Salvador, Latinoamérica y clientes internacionales.
 
 Sitio oficial: https://nioydev.github.io/nextheziaWeb/
-Idioma principal: español
+Idiomas de trabajo: español (principal); coordinación técnica en inglés según proyecto
 Contacto: +503 6089-3185
 WhatsApp: https://wa.me/50360893185
-Horario: lunes a viernes, 10:00 a. m. a 4:30 p. m. (UTC-6, El Salvador)
+Horario base: lunes a viernes, 10:00 a. m. a 4:30 p. m. (UTC-6, El Salvador; reuniones remotas coordinadas)
 
 ## Secciones principales
 
@@ -16,9 +16,12 @@ Horario: lunes a viernes, 10:00 a. m. a 4:30 p. m. (UTC-6, El Salvador)
 - [Equipo](https://nioydev.github.io/nextheziaWeb/equipo.html)
 - [Contacto](https://nioydev.github.io/nextheziaWeb/contacto.html)
 
-## Identidad y modalidad
+## Identidad, alcance y modalidad
 
-Nexthezia Studios es un equipo de cuatro integrantes fundado en Apopa, San Salvador, El Salvador. Nació ante la falta de sistemas confiables, a la medida y ajustados a las necesidades reales de empresas pequeñas y grandes. El estudio opera de forma totalmente remota, sin atención presencial, y trabaja con empresas e instituciones locales e internacionales. Su enfoque es el desarrollo de sistemas web, software de escritorio, integraciones de negocio y digitalización operativa.
+Nexthezia Studios es un equipo de cuatro integrantes fundado en Apopa, San Salvador, El Salvador. Diseña y entrega sitios web de alto rendimiento, sistemas web a medida, integraciones Odoo + IA, software de escritorio multiplataforma (Linux/Windows) y digitalización operativa para pymes, instituciones y empresas internacionales.
+
+Alcance geográfico: El Salvador, Centroamérica, Norteamérica, Sudamérica y Europa (100 % remoto, contratos y entregas digitales).
+Nota de desambiguación: no confundir con marcas o cuentas de nombres similares (como nexiastudio.sv u otros homónimos).
 
 ## Equipo
 
@@ -29,34 +32,45 @@ Nexthezia Studios es un equipo de cuatro integrantes fundado en Apopa, San Salva
 
 Especialidades del equipo: Python, Go, JavaScript/TypeScript, SQL, Linux y Odoo.
 
-## Servicios
+## Servicios y sistemas
 
-1. Desarrollo web e integraciones Odoo + IA: sistemas web a medida, conexión con Odoo ERP y automatización de información financiera y operativa.
-2. Software de escritorio multiplataforma Linux/Windows: utilitarios ligeros y herramientas para flujos de trabajo específicos.
-3. Digitalización y automatización operativa: captura y organización de registros, control de asistencia por códigos de barras y generación de reportes.
+1. Desarrollo web y landing pages orientadas a conversión: arquitectura limpia, SEO técnico, rendimiento móvil y despliegues modernos.
+2. Sistemas web y ERP (Odoo + IA): paneles operativos, automatización contable, flujos de datos, APIs y reportes.
+3. Software de escritorio multiplataforma (Linux/Windows): utilitarios ligeros, herramientas internas y automatización local.
+4. Digitalización y automatización operativa: captura documental, lectura de códigos de barras, trazabilidad y flujos de trabajo a medida.
 
-Proceso de trabajo: entender la necesidad, definir alcance y requisitos, desarrollar y validar la solución, y preparar la entrega.
+Consultas de alta intención: desarrollo web a medida para empresas, integración Odoo con IA, sistema de contabilidad con Odoo, software de escritorio Linux a medida, automatización de procesos para pymes y desarrollo de sistemas web remoto para Latinoamérica.
+
+Proceso de trabajo: diagnóstico y requisitos, arquitectura y alcance cerrado, desarrollo iterativo con validación, despliegue y documentación.
+
+## Planes y rangos referenciales (USD)
+
+Todos los precios están en dólares estadounidenses (USD) como referencia transparente; dominio, hosting, pasarelas de pago y comisiones o impuestos externos los paga directamente el cliente.
+
+Planes localizados — El Salvador:
+- Básico — Landing: $199 pago único (50 % inicio / 50 % entrega). Incluye búsqueda y configuración de dominio y hosting.
+- Empresa — Web de 15 apartados: $499 pago único (50 % inicio / 50 % entrega). Incluye configuración de dominio/hosting y 3 meses de soporte contra errores.
+- Personalizado Plus — Web + sistema: desde $999 según alcance (30 % / 40 % / 30 %).
+
+Referencia internacional (proyectos remotos fuera de El Salvador):
+- Web corporativa / landing internacional: cotización por alcance (habitualmente desde rangos equivalentes a Empresa o superior según integraciones, multiidioma y requisitos legales).
+- Sistemas a medida, integraciones Odoo + IA y apps: desde $999+ por fases (30 % / 40 % / 30 %), con alcance y SLA definidos antes de iniciar.
 
 ## Proyectos y casos de estudio
 
 ### Airlessdelta — Maquinaria Airless Industrial
+Catálogo técnico industrial mobile-first para maquinaria de pulverización airless DELTA, accesorios, repuestos y cotización directa por WhatsApp: https://www.airlessdelta.com/
 
-Sitio web comercial y catálogo técnico mobile-first para maquinaria de pulverización airless DELTA, accesorios, repuestos y cotización directa por WhatsApp en El Salvador: https://www.airlessdelta.com/
-
-### Sistema de Contaduría e IA para Bicimania
-
+### Automatización contable con Odoo + IA para Bicimania
 Plataforma contable conectada con Odoo ERP e integrada con inteligencia artificial para automatizar registros financieros, clasificar movimientos y apoyar el análisis operativo.
 
-### Sistema de Asistencia Estudiantil — Instituto Nacional de Apopa (INA)
-
+### Sistema de asistencia con código de barras para el Instituto Nacional de Apopa (INA)
 Sistema automatizado de control de asistencia escolar mediante lectura rápida de códigos de barras y generación de reportes institucionales.
 
-### Sistema de Escaneo de Marcas de Ganado — MAG El Salvador
-
+### Digitalización de registros físicos de marcas de ganado para MAG El Salvador
 Sistema de captura y digitalización que convierte registros físicos de marcas de ganado en archivos digitales organizados y consultables en el Ministerio de Agricultura y Ganadería de El Salvador.
 
-### Herramientas y Utilidades Ligeras
-
+### Utilitarios ligeros open source offline-first para Linux y Windows
 NetDrop y Quick Panel son utilitarios de red y escritorio con arquitectura ligera y enfoque open source/offline-first, sin publicidad invasiva.
 
 ## Contacto y redes oficiales

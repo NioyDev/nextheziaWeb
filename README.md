@@ -15,6 +15,13 @@ Sitio institucional de **Nexthezia Studios** (Nexthezia, NTZ), un equipo de cuat
 - [Equipo](https://nioydev.github.io/nextheziaWeb/equipo.html)
 - [Contacto](https://nioydev.github.io/nextheziaWeb/contacto.html)
 
+## Organización del proyecto
+
+- `assets/css/`: estilos compartidos.
+- `assets/js/`: JavaScript compartido.
+- `assets/images/`: favicon, icono Apple y imagen para redes sociales.
+- Raíz: páginas HTML públicas y archivos SEO requeridos por GitHub Pages (`robots.txt`, `sitemap.xml`, `BingSiteAuth.xml`).
+
 ## Servicios
 
 - Desarrollo web e integraciones con Odoo ERP e inteligencia artificial.

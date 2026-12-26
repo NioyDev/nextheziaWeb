@@ -7,7 +7,7 @@
       "name": "Nexthezia Studios",
       "alternateName": ["Nexthezia", "NTZ"],
       "url": "https://nioydev.github.io/nextheziaWeb/",
-      "logo": "https://nioydev.github.io/nextheziaWeb/apple-touch-icon.png",
+      "logo": "https://nioydev.github.io/nextheziaWeb/assets/images/apple-touch-icon.png",
       "description": "Somos un equipo de cuatro integrantes y un estudio independiente y 100 % remoto de desarrollo de software originario de Apopa, San Salvador, El Salvador. Nacimos ante la necesidad de crear sistemas confiables y a la medida para pequeñas y grandes empresas.",
       "telephone": "+503 6089-3185",
       "foundingLocation": {
@@ -33,9 +33,10 @@
         "@type": "OfferCatalog",
         "name": "Servicios de Nexthezia Studios",
         "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Desarrollo Web e Integraciones Odoo + IA"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Software de Escritorio Multiplataforma Linux/Windows"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Digitalización y Automatización Operativa"}}
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Desarrollo web corporativo y landing pages"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Integración Odoo ERP con inteligencia artificial"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Software de escritorio para Linux y Windows"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Digitalización y automatización de procesos para pymes"}}
         ]
       },
       "contactPoint": {
